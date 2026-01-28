@@ -140,7 +140,7 @@ class File(BaseFile):
         with additional `metadata`. Can be used by processors
         to store additional files.
         """
-        name = name or str(uuid.uuid4())
+        name = name or self.filename or str(uuid.uuid4())
         stored_file = StorageManager.save_file(
             name=name,
             content=content,
